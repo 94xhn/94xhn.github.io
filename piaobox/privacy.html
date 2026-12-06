@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私政策 Privacy Policy — 票盒 PiaoBox</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;max-width:820px;margin:48px auto;padding:0 24px;line-height:1.75;color:#0f172a;background:#f8fafc}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:36px 40px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+  h1{margin:0 0 8px;font-size:26px} .meta{color:#64748b;font-size:14px;margin-bottom:24px}
+  h2{margin:24px 0 8px;font-size:18px;color:#1e293b}
+  .pill{display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}
+  code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="pill">100% 本地离线 · 零权限 · 内核级断网 (CSP connect-src 'none')</div>
+  <h1>票盒 PiaoBox 隐私政策 / Privacy Policy</h1>
+  <div class="meta">生效日期 Effective Date: 2026-12-06 · 开发者 Developer: ClearGate Apps (94xhn1@gmail.com)</div>
+  <p><strong>票盒 PiaoBox</strong> 是一款 100% 纯本地离线运行的中国电子发票解析、查重与无损矢量 A4 拼版打印浏览器扩展（Manifest V3）。</p>
+  <h2>1. 零数据收集与零网络上传 (Zero Data Collection)</h2>
+  <p>票盒 PiaoBox <strong>不收集、不上传、不存储、不共享任何个人数据或发票文件内容</strong>。扩展在 Manifest V3 中强制执行 <code>connect-src 'none'</code> 内容安全策略（CSP），无后端服务器、无统计 SDK、无账号系统，所有 PDF/XML 发票解析与 A4 拼版均在用户本地浏览器内存中即时完成，关闭页面即清除。</p>
+  <h2>2. 零扩展权限 (Zero Permissions)</h2>
+  <p>本扩展在 <code>manifest.json</code> 中声明 <code>"permissions": []</code> 与 <code>"host_permissions": []</code>，不读取任何网页内容、浏览历史、Cookie 或剪贴板，仅响应用户主动拖入或选择的本地发票文件。</p>
+  <h2>3. 无远程代码与无广告 (No Remote Code or Ads)</h2>
+  <p>所有解析与导出库均完整打包在本地扩展包内（<code>script-src 'self'</code>），不加载任何远程脚本，不插入广告，不向任何第三方出售或传输数据。</p>
+  <h2>4. 联系方式 (Contact)</h2>
+  <p>如有隐私或支持问题，请联系：<a href="mailto:94xhn1@gmail.com">94xhn1@gmail.com</a></p>
+</div>
+</body></html>
