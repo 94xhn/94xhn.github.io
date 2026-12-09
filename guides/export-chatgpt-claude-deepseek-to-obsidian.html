@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export ChatGPT, Claude, Gemini &amp; DeepSeek Chats to Obsidian (Without Breaking Math or Privacy)</title>
+  <meta name="description" content="A practical technical guide to archiving ChatGPT, Claude, Gemini, and DeepSeek conversations into Obsidian with clean YAML frontmatter, KaTeX LaTeX math, collapsible reasoning callouts, and zero cloud telemetry.">
+  <link rel="canonical" href="https://94xhn.github.io/guides/export-chatgpt-claude-deepseek-to-obsidian.html">
+  <link rel="icon" type="image/png" href="../assets/vaultmd-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Export ChatGPT, Claude, Gemini & DeepSeek to Obsidian — Locally">
+  <meta property="og:description" content="Keep KaTeX LaTeX math, GFM tables, fenced code blocks, and collapsible DeepSeek R1 / Claude reasoning callouts intact — with CSP connect-src 'none'.">
+  <meta property="og:url" content="https://94xhn.github.io/guides/export-chatgpt-claude-deepseek-to-obsidian.html">
+  <meta property="og:image" content="https://94xhn.github.io/assets/og-vaultmd.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Export ChatGPT, Claude, Gemini & DeepSeek to Obsidian — Locally">
+  <meta name="twitter:description" content="Preserve KaTeX math, GFM tables, and reasoning callouts in Obsidian without subscriptions or cloud tracking.">
+  <meta name="twitter:image" content="https://94xhn.github.io/assets/og-vaultmd.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Export ChatGPT, Claude, Gemini & DeepSeek Chats to Obsidian (Without Breaking Math or Privacy)",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": { "@type": "Organization", "name": "ClearGate Apps", "url": "https://94xhn.github.io/" },
+    "publisher": { "@type": "Organization", "name": "ClearGate Apps", "url": "https://94xhn.github.io/" },
+    "mainEntityOfPage": "https://94xhn.github.io/guides/export-chatgpt-claude-deepseek-to-obsidian.html"
+  }
+  </script>
+  <style>
+    :root { --bg:#070c16; --elev:#0e1627; --card:#111c31; --border:rgba(148,163,184,.18); --text:#f1f5f9; --soft:#cbd5e1; --muted:#94a3b8; --accent:#10b981; --hi:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    header { position:sticky; top:0; background:rgba(7,12,22,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); z-index:20; }
+    .nav { max-width:860px; margin:0 auto; padding:0 24px; height:60px; display:flex; align-items:center; justify-content:space-between; }
+    .nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+    .nav a:hover { color:var(--text); }
+    .nav .brand { color:var(--text); display:inline-flex; align-items:center; gap:9px; }
+    .nav img { width:26px; height:26px; border-radius:7px; }
+    main { max-width:860px; margin:0 auto; padding:48px 24px 72px; }
+    .eyebrow { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--hi); background:rgba(16,185,129,.12); border:1px solid rgba(52,211,153,.3); padding:4px 12px; border-radius:999px; margin-bottom:14px; }
+    h1 { margin:0 0 14px; font-size:clamp(28px,4.5vw,40px); line-height:1.18; letter-spacing:-.025em; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:30px; }
+    h2 { margin:38px 0 12px; font-size:22px; letter-spacing:-.015em; border-top:1px solid var(--border); padding-top:26px; }
+    p, li { color:var(--soft); font-size:15.5px; }
+    ul, ol { padding-left:22px; }
+    li { margin:8px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; background:#0f172a; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:#a7f3d0; }
+    pre { background:#0b1120; border:1px solid var(--border); border-radius:12px; padding:18px 20px; overflow-x:auto; font-size:13.5px; line-height:1.58; color:#e2e8f0; }
+    pre code { background:none; border:none; padding:0; color:inherit; }
+    .callout { background:var(--elev); border:1px solid rgba(52,211,153,.32); border-left:4px solid var(--accent); border-radius:12px; padding:18px 20px; margin:24px 0; }
+    .callout strong { color:var(--hi); }
+    .cta-box { margin-top:42px; background:linear-gradient(180deg,rgba(17,28,49,.96),rgba(11,18,32,.98)); border:1px solid rgba(52,211,153,.4); border-radius:16px; padding:28px; }
+    .cta-box h3 { margin:0 0 10px; font-size:21px; }
+    .cta-box p { margin:0 0 18px; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14px; font-weight:700; padding:10px 16px; border-radius:10px; }
+    .btn-primary { background:var(--accent); color:#03150e; }
+    .btn-primary:hover { background:var(--hi); }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid rgba(148,163,184,.3); }
+    footer { border-top:1px solid var(--border); padding:26px 24px 44px; max-width:860px; margin:0 auto; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--text); text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../vaultmd/">
+        <img src="../assets/vaultmd-icon.png" alt="VaultMD">
+        <span>VaultMD Guides</span>
+      </a>
+      <div style="display:flex;gap:18px">
+        <a href="../vaultmd/">VaultMD</a>
+        <a href="../">All Products</a>
+        <a href="../vaultmd/#pro">Pro ($12 Once)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow">Obsidian &amp; Local-First Workflow Guide</span>
+    <h1>How to Export ChatGPT, Claude, Gemini &amp; DeepSeek Chats to Obsidian (Without Breaking Math or Privacy)</h1>
+    <div class="meta">Updated December 9, 2026 · 5 min read · By ClearGate Apps</div>
+
+    <p>If you use ChatGPT, Claude, Gemini, and DeepSeek for engineering, research, or writing, you already know the copy-paste tax: manually copying long threads into Obsidian breaks LaTeX equations, injects stray <code>Copy code</code> labels into fenced blocks, flattens DeepSeek R1 / Claude reasoning chains, and leaves every note missing YAML metadata for Dataview.</p>
+
+    <p>Worse, many popular Chrome chat-exporter extensions have either moved basic Markdown exports behind <strong>$8–$15/month subscriptions</strong>, required a cloud login to store your conversations on third-party servers, or bundled analytics and adware.</p>
+
+    <h2>1. The 4 Things That Break When Copying AI Chats Into Obsidian</h2>
+    <ol>
+      <li><strong>KaTeX &amp; MathJax equations turn into garbled duplicates:</strong> Selecting rendered math in the browser copies both the visual HTML glyphs and the accessibility MathML text (e.g., <code>V_out = V_in D Vout=VinD</code>). A proper extractor reads the original LaTeX directly from the DOM's <code>&lt;annotation encoding="application/x-tex"&gt;</code> node and wraps it cleanly in <code>$...$</code> or <code>$$...$$</code>.</li>
+      <li><strong>Fenced code blocks lose language tags and capture UI buttons:</strong> ChatGPT and Claude render a header bar with language labels and "Copy code" buttons inside the <code>&lt;pre&gt;</code> wrapper. Stripping those toolbar nodes while reading the <code>language-*</code> class produces clean Obsidian syntax highlighting.</li>
+      <li><strong>DeepSeek R1 &amp; Claude extended reasoning floods your note:</strong> Dumping 600 words of chain-of-thought inline makes a note unreadable. Converting reasoning nodes into collapsible Obsidian callouts (<code>&gt; [!note]- Reasoning</code>) keeps the derivation searchable yet folded by default.</li>
+      <li><strong>Missing YAML frontmatter breaks Dataview &amp; cross-platform search:</strong> Without structured properties (<code>platform</code>, <code>source</code>, <code>model</code>, <code>captured</code>, <code>tags</code>, <code>folder</code>), your exported chats become unsearchable orphan files.</li>
+    </ol>
+
+    <h2>2. What Clean Obsidian-Ready AI Markdown Should Look Like</h2>
+    <p>Here is the exact structure produced by a local DOM-to-Obsidian converter that preserves YAML frontmatter, collapsible reasoning, fenced code, KaTeX math, and GitHub Flavored Markdown tables:</p>
+
+<pre><code>---
+title: "ESP32-S3 SPI DMA Ping-Pong Buffer"
+platform: claude
+source: "https://claude.ai/chat/esp32-dma-ringbuffer"
+captured: 2026-12-09T07:30:00Z
+tags: [ai-chat, embedded, esp32, dma]
+folder: Embedded
+message_count: 14
+---
+
+# ESP32-S3 SPI DMA Ping-Pong Buffer
+
+&gt; [!question] User
+&gt; How do I prevent SPI DMA buffer overrun on ESP32-S3 while streaming 24-bit ADC samples at 128 kSPS?
+
+&gt; [!note]- Reasoning
+&gt; Sustained throughput is 128,000 * 3 bytes = 384 KB/s. With 4,096 B buffers, swap interval is 10.67 ms...
+
+&gt; [!abstract] Assistant
+&gt; Use a **ping-pong double buffer** in DMA-capable internal SRAM:
+
+```c
+uint8_t *buf_a = heap_caps_malloc(4096, MALLOC_CAP_DMA);
+uint8_t *buf_b = heap_caps_malloc(4096, MALLOC_CAP_DMA);
+```
+
+$$T_{\text{swap}} = \frac{4096}{128 \times 10^3 \times 3} = 10.67\text{ ms}$$
+
+| Buffer Size | ISR Rate | Timing Margin |
+| :--- | :--- | :--- |
+| 4,096 B | 93.75 Hz | Safe (10.67 ms) |
+| 8,192 B | 46.88 Hz | High (21.33 ms) |</code></pre>
+
+    <h2>3. How to Audit Any AI Chat Extension for Zero Telemetry</h2>
+    <p>Never take a browser extension's privacy claim at face value — especially one with permission to read your AI conversations. You can audit any Manifest V3 extension in 30 seconds:</p>
+    <ul>
+      <li><strong>Inspect <code>host_permissions</code> in <code>manifest.json</code>:</strong> An AI chat exporter should only request the specific AI domains it supports (<code>chatgpt.com</code>, <code>claude.ai</code>, <code>gemini.google.com</code>, <code>chat.deepseek.com</code>) — never <code>&lt;all_urls&gt;</code>.</li>
+      <li><strong>Check <code>content_security_policy.extension_pages</code>:</strong> Look for <code>connect-src 'none'</code>. When set, the browser engine itself blocks the extension UI from making any <code>fetch()</code>, <code>XHR</code>, or WebSocket calls to external servers.</li>
+      <li><strong>Watch DevTools &rarr; Network tab:</strong> Open the extension's Side Panel or Popup, inspect it, and run an export. A genuinely local-first extension produces strictly <strong>0 outbound network requests</strong>.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Tip for Bulk Obsidian Imports:</strong> When moving dozens of conversations into Obsidian at once, organize them into folder paths (<code>Folders/&lt;Folder&gt;/&lt;YYYY-MM-DD&gt;-&lt;slug&gt;.md</code>) alongside a generated Map of Content index (<code>_VaultMD_Index.md</code>) with <code>[[wikilinks]]</code> so Obsidian's Graph View connects every thread immediately.
+    </div>
+
+    <div class="cta-box">
+      <h3>Do this in 1 click with VaultMD (Free Forever for Single Exports)</h3>
+      <p>
+        We built <strong>VaultMD</strong> to implement everything in this guide with enforced <code>CSP connect-src 'none'</code> across ChatGPT, Claude, Gemini, and DeepSeek. Single Obsidian <code>.md</code>, Clean Print/PDF, and JSON exports are free forever; unlimited local Side Panel storage and 1-click bulk Obsidian <code>.zip</code> exports are a <strong>$12 one-time lifetime key</strong> (verified 100% offline, zero subscriptions).
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="../vaultmd/">Explore VaultMD &amp; Watch 24s Demo &rarr;</a>
+        <a class="btn btn-sec" href="https://microsoftedge.microsoft.com/addons/detail/lepkdlpikidelnchcpakmfigdoaadgia" target="_blank" rel="noopener">Install Free on Edge</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 ClearGate Apps</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="../">Home</a>
+      <a href="../vaultmd/">VaultMD</a>
+      <a href="./lock-shopify-collection-without-editing-liquid.html">Shopify Liquid-Free Locks Guide</a>
+      <a href="./shopify-404-redirects-without-storefront-bloat.html">Shopify 404 &amp; 301 SEO Guide</a>
+    </div>
+  </footer>
+</body>
+</html>

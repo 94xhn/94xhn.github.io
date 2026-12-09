@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://94xhn.github.io/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://94xhn.github.io/vaultmd/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://94xhn.github.io/vaultmd/privacy.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://94xhn.github.io/guides/export-chatgpt-claude-deepseek-to-obsidian.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://94xhn.github.io/guides/lock-shopify-collection-without-editing-liquid.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://94xhn.github.io/guides/shopify-404-redirects-without-storefront-bloat.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.85</priority>
+  </url>
+</urlset>

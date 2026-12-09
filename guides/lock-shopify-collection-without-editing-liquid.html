@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Lock a Shopify Collection or Hide Wholesale Prices Without Editing Liquid Theme Files</title>
+  <meta name="description" content="Learn why legacy Shopify lock apps break themes when uninstalled, and how Online Store 2.0 Theme App Extensions + App Proxy protect VIP drops, wholesale prices, and Klaviyo magic links with zero Liquid edits.">
+  <link rel="canonical" href="https://94xhn.github.io/guides/lock-shopify-collection-without-editing-liquid.html">
+  <link rel="icon" type="image/jpeg" href="../assets/cleargate-icon.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lock Shopify Collections & Hide B2B Prices Without Editing Liquid Files">
+  <meta property="og:description" content="Stop letting lock apps inject brittle code into theme.liquid. See how Theme App Extensions + App Proxy deliver zero-residue VIP locks and revocable Klaviyo magic links.">
+  <meta property="og:url" content="https://94xhn.github.io/guides/lock-shopify-collection-without-editing-liquid.html">
+  <meta property="og:image" content="https://94xhn.github.io/assets/og-cleargate.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lock Shopify Collections & Hide B2B Prices Without Editing Liquid Files">
+  <meta name="twitter:description" content="Zero write_themes permissions, zero leftover Liquid code, server-verified scrypt passcodes, and revocable ?cg_token Klaviyo VIP drop links.">
+  <meta name="twitter:image" content="https://94xhn.github.io/assets/og-cleargate.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Lock a Shopify Collection or Hide Wholesale Prices Without Editing Liquid Theme Files",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": { "@type": "Organization", "name": "ClearGate Apps", "url": "https://94xhn.github.io/" },
+    "publisher": { "@type": "Organization", "name": "ClearGate Apps", "url": "https://94xhn.github.io/" },
+    "mainEntityOfPage": "https://94xhn.github.io/guides/lock-shopify-collection-without-editing-liquid.html"
+  }
+  </script>
+  <style>
+    :root { --bg:#070c16; --elev:#0e1627; --border:rgba(148,163,184,.18); --text:#f1f5f9; --soft:#cbd5e1; --muted:#94a3b8; --accent:#10b981; --hi:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    header { position:sticky; top:0; background:rgba(7,12,22,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); z-index:20; }
+    .nav { max-width:860px; margin:0 auto; padding:0 24px; height:60px; display:flex; align-items:center; justify-content:space-between; }
+    .nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+    .nav a:hover { color:var(--text); }
+    .nav .brand { color:var(--text); display:inline-flex; align-items:center; gap:9px; }
+    .nav img { width:26px; height:26px; border-radius:7px; }
+    main { max-width:860px; margin:0 auto; padding:48px 24px 72px; }
+    .eyebrow { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#fbbf24; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.32); padding:4px 12px; border-radius:999px; margin-bottom:14px; }
+    h1 { margin:0 0 14px; font-size:clamp(28px,4.5vw,40px); line-height:1.18; letter-spacing:-.025em; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:30px; }
+    h2 { margin:38px 0 12px; font-size:22px; letter-spacing:-.015em; border-top:1px solid var(--border); padding-top:26px; }
+    p, li { color:var(--soft); font-size:15.5px; }
+    ul, ol { padding-left:22px; }
+    li { margin:8px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; background:#0f172a; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:#a7f3d0; }
+    pre { background:#0b1120; border:1px solid var(--border); border-radius:12px; padding:18px 20px; overflow-x:auto; font-size:13.5px; line-height:1.58; color:#e2e8f0; }
+    pre code { background:none; border:none; padding:0; color:inherit; }
+    .callout { background:var(--elev); border:1px solid rgba(251,191,36,.3); border-left:4px solid #fbbf24; border-radius:12px; padding:18px 20px; margin:24px 0; }
+    .callout strong { color:#fbbf24; }
+    .cta-box { margin-top:42px; background:linear-gradient(180deg,rgba(17,28,49,.96),rgba(11,18,32,.98)); border:1px solid rgba(52,211,153,.4); border-radius:16px; padding:28px; }
+    .cta-box h3 { margin:0 0 10px; font-size:21px; }
+    .cta-box p { margin:0 0 18px; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14px; font-weight:700; padding:10px 16px; border-radius:10px; }
+    .btn-primary { background:var(--accent); color:#03150e; }
+    .btn-primary:hover { background:var(--hi); }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid rgba(148,163,184,.3); }
+    footer { border-top:1px solid var(--border); padding:26px 24px 44px; max-width:860px; margin:0 auto; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--text); text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../">
+        <img src="../assets/cleargate-icon.jpg" alt="ClearGate">
+        <span>ClearGate Engineering Guides</span>
+      </a>
+      <div style="display:flex;gap:18px">
+        <a href="../">All Products</a>
+        <a href="../demos/cleargate-demo.mp4" target="_blank" rel="noopener">3-Min Demo</a>
+        <a href="mailto:94xhn1@gmail.com?subject=ClearGate%20Shopify%20Question">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow">Shopify Architecture &amp; B2B Access Control</span>
+    <h1>How to Lock a Shopify Collection or Hide Wholesale Prices Without Editing Liquid Theme Files</h1>
+    <div class="meta">Updated December 9, 2026 · 5 min read · By ClearGate Apps</div>
+
+    <p>Every Shopify agency and merchant running VIP drops or B2B wholesale catalogs has heard the horror story: you install an older lock app, it requests <code>write_themes</code> permission to inject custom Liquid snippets into <code>theme.liquid</code> and <code>product-card.liquid</code>, and months later — after you uninstall the app or upgrade your Dawn theme — broken <code>Liquid error: Could not find asset snippets/old-lock.liquid</code> messages lock real buyers out of your storefront.</p>
+
+    <h2>1. Why Theme Code Injection Is Obsolete in Online Store 2.0</h2>
+    <ul>
+      <li><strong>Theme upgrades break silently:</strong> Updating your theme overwrites injected code or leaves orphaned snippet references behind.</li>
+      <li><strong>Shopify uninstalls cannot clean up theme files:</strong> Once a merchant uninstalls an app, its OAuth token is immediately revoked — meaning the app literally cannot remove the Liquid snippets it injected.</li>
+      <li><strong>Frontend-only passcode checks leak secrets:</strong> Putting a plaintext password inside JavaScript lets anyone open View Source and bypass your VIP drop in five seconds.</li>
+    </ul>
+
+    <h2>2. The Zero-Invasion Architecture (Theme App Extension + App Proxy)</h2>
+    <p>Modern Built-for-Shopify access control never touches your theme source files and never asks for <code>write_themes</code>:</p>
+    <ol>
+      <li><strong>Rule sync via Shop Metafields:</strong> Your lock rules (collection handles, product handles, URL prefixes, hide-price selectors) are stored as structured JSON in a shop-level metafield read natively by an Online Store 2.0 <strong>App Embed block</strong>.</li>
+      <li><strong>Zero-flicker Liquid evaluation for Login &amp; Customer Tags:</strong> Because the App Embed runs inside Shopify's server-rendered Liquid context, approved wholesale customers (e.g., tagged <code>wholesale</code> or <code>vip</code>) render normally with zero flash of locked content.</li>
+      <li><strong>Built-in safety rails:</strong> The App Embed automatically skips execution when <code>request.design_mode</code> is true (so your Theme Editor is never locked) and unconditionally whitelists <code>/cart</code>, <code>/checkout</code>, <code>/account/login</code>, <code>/password</code>, and policy routes.</li>
+      <li><strong>Server-verified passcodes &amp; Klaviyo magic links via Shopify App Proxy:</strong> Passcodes are stored as salted <code>scrypt</code> hashes and verified on the server behind rate-limiting — never exposed in storefront HTML. For email drops, HMAC-SHA256 signed <code>?cg_token=...</code> URLs unlock the drop in one click, strip the token from the browser URL bar, and can be revoked individually at any time.</li>
+    </ol>
+
+<pre><code>{%- comment -%} Conceptual guard inside a zero-invasion Theme App Extension {%- endcomment -%}
+{%- unless request.design_mode -%}
+  {%- assign safe_paths = '/cart,/checkout,/account,/password,/policies' | split: ',' -%}
+  {%- comment -%} Approved customer tags bypass server-side with zero flicker;
+      passcodes and ?cg_token links verify via rate-limited Shopify App Proxy {%- endcomment -%}
+{%- endunless -%}</code></pre>
+
+    <div class="callout">
+      <strong>Checklist before installing any Shopify lock app:</strong> Check the OAuth permission screen before clicking Install. If a lock app asks for <code>write_themes</code> or broad customer PII write scopes, it is modifying your theme files. A clean Online Store 2.0 App Embed only needs <code>read_themes</code> (to verify the toggle is active) and <code>write_app_proxy</code>.
+    </div>
+
+    <div class="cta-box">
+      <h3>See ClearGate: VIP &amp; B2B Locks in Action (3-Minute Demo)</h3>
+      <p>
+        We built <strong>ClearGate</strong> strictly on this zero-invasion architecture: 0 theme file edits, least-privilege <code>read_themes, write_app_proxy</code> scopes, server-verified <code>scrypt</code> passcodes, B2B hide-prices mode, and revocable Klaviyo magic links (Free / $9 / $19 with 7-day trial — currently in Shopify App Store review).
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="../demos/cleargate-demo.mp4" target="_blank" rel="noopener">Watch 3-Min Storefront Demo &rarr;</a>
+        <a class="btn btn-sec" href="https://cleargate-web-production.up.railway.app/privacy" target="_blank" rel="noopener">Privacy &amp; GDPR Architecture</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 ClearGate Apps</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="../">Home</a>
+      <a href="./shopify-404-redirects-without-storefront-bloat.html">Shopify 404 &amp; 301 SEO Guide</a>
+      <a href="./export-chatgpt-claude-deepseek-to-obsidian.html">VaultMD Obsidian Guide</a>
+    </div>
+  </footer>
+</body>
+</html>

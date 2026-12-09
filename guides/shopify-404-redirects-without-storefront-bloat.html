@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Fix Shopify 404 Errors &amp; Automate HTTP 301 Redirects Without Hurting Storefront Speed</title>
+  <meta name="description" content="Why client-side JavaScript redirect apps hurt Shopify Core Web Vitals and SEO, and how a 404-only Liquid beacon + bot noise filtering + native server-side HTTP 301 redirects keep your store fast.">
+  <link rel="canonical" href="https://94xhn.github.io/guides/shopify-404-redirects-without-storefront-bloat.html">
+  <link rel="icon" type="image/jpeg" href="../assets/clearroute-icon.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fix Shopify 404 Errors & Native HTTP 301 Redirects With Zero Bloat">
+  <meta property="og:description" content="0 bytes on active product and collection pages, automatic /wp-login.php & /.env bot filtering, Shopify Markets locale normalization, and native server-side 301s.">
+  <meta property="og:url" content="https://94xhn.github.io/guides/shopify-404-redirects-without-storefront-bloat.html">
+  <meta property="og:image" content="https://94xhn.github.io/assets/og-cleargate.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix Shopify 404 Errors & Native HTTP 301 Redirects With Zero Bloat">
+  <meta name="twitter:description" content="Stop loading global redirect scripts on every Shopify page. Use a 404-only beacon and native Shopify Admin HTTP 301s.">
+  <meta name="twitter:image" content="https://94xhn.github.io/assets/og-cleargate.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Fix Shopify 404 Errors & Automate HTTP 301 Redirects Without Hurting Storefront Speed",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "author": { "@type": "Organization", "name": "ClearGate Apps", "url": "https://94xhn.github.io/" },
+    "publisher": { "@type": "Organization", "name": "ClearGate Apps", "url": "https://94xhn.github.io/" },
+    "mainEntityOfPage": "https://94xhn.github.io/guides/shopify-404-redirects-without-storefront-bloat.html"
+  }
+  </script>
+  <style>
+    :root { --bg:#070c16; --elev:#0e1627; --border:rgba(148,163,184,.18); --text:#f1f5f9; --soft:#cbd5e1; --muted:#94a3b8; --accent:#10b981; --hi:#34d399; --sky:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+    header { position:sticky; top:0; background:rgba(7,12,22,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); z-index:20; }
+    .nav { max-width:860px; margin:0 auto; padding:0 24px; height:60px; display:flex; align-items:center; justify-content:space-between; }
+    .nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+    .nav a:hover { color:var(--text); }
+    .nav .brand { color:var(--text); display:inline-flex; align-items:center; gap:9px; }
+    .nav img { width:26px; height:26px; border-radius:7px; }
+    main { max-width:860px; margin:0 auto; padding:48px 24px 72px; }
+    .eyebrow { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--sky); background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.32); padding:4px 12px; border-radius:999px; margin-bottom:14px; }
+    h1 { margin:0 0 14px; font-size:clamp(28px,4.5vw,40px); line-height:1.18; letter-spacing:-.025em; }
+    .meta { color:var(--muted); font-size:14px; margin-bottom:30px; }
+    h2 { margin:38px 0 12px; font-size:22px; letter-spacing:-.015em; border-top:1px solid var(--border); padding-top:26px; }
+    p, li { color:var(--soft); font-size:15.5px; }
+    ul, ol { padding-left:22px; }
+    li { margin:8px 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; background:#0f172a; border:1px solid var(--border); padding:2px 6px; border-radius:6px; color:#a7f3d0; }
+    pre { background:#0b1120; border:1px solid var(--border); border-radius:12px; padding:18px 20px; overflow-x:auto; font-size:13.5px; line-height:1.58; color:#e2e8f0; }
+    pre code { background:none; border:none; padding:0; color:inherit; }
+    .callout { background:var(--elev); border:1px solid rgba(56,189,248,.32); border-left:4px solid var(--sky); border-radius:12px; padding:18px 20px; margin:24px 0; }
+    .callout strong { color:var(--sky); }
+    .cta-box { margin-top:42px; background:linear-gradient(180deg,rgba(17,28,49,.96),rgba(11,18,32,.98)); border:1px solid rgba(56,189,248,.4); border-radius:16px; padding:28px; }
+    .cta-box h3 { margin:0 0 10px; font-size:21px; }
+    .cta-box p { margin:0 0 18px; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-size:14px; font-weight:700; padding:10px 16px; border-radius:10px; }
+    .btn-primary { background:var(--accent); color:#03150e; }
+    .btn-primary:hover { background:var(--hi); }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid rgba(148,163,184,.3); }
+    footer { border-top:1px solid var(--border); padding:26px 24px 44px; max-width:860px; margin:0 auto; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--text); text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="../">
+        <img src="../assets/clearroute-icon.jpg" alt="ClearRoute">
+        <span>ClearRoute SEO Guides</span>
+      </a>
+      <div style="display:flex;gap:18px">
+        <a href="../">All Products</a>
+        <a href="../demos/clearroute-demo.mp4" target="_blank" rel="noopener">3-Min Demo</a>
+        <a href="mailto:94xhn1@gmail.com?subject=ClearRoute%20Shopify%20SEO%20Question">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow">Shopify Technical SEO &amp; Performance</span>
+    <h1>How to Fix Shopify 404 Errors &amp; Automate HTTP 301 Redirects Without Hurting Storefront Speed</h1>
+    <div class="meta">Updated December 9, 2026 · 5 min read · By ClearGate Apps</div>
+
+    <p>Discontinued SKUs, renamed collection handles, and platform migrations leave hundreds of broken links pointing at your Shopify store. Every unredirected 404 burns paid ad clicks and wastes Google Search equity — yet installing a bloated "all-in-one SEO suite" often makes things worse by injecting heavy JavaScript on every active product page.</p>
+
+    <h2>1. Three Traps in Typical Shopify 404 &amp; Redirect Apps</h2>
+    <ol>
+      <li><strong>Loading scripts on 100% of pages:</strong> Many 404 trackers inject a global JS payload on your homepage, collections, and product pages — degrading LCP and INP even when the page is HTTP 200.</li>
+      <li><strong>JavaScript redirects instead of native HTTP 301s:</strong> Redirecting via <code>window.location.replace()</code> still returns a <code>404 Not Found</code> HTTP status code to Googlebot, passes weaker link equity, and stops working the day you uninstall the app.</li>
+      <li><strong>Alert fatigue from bot scanners &amp; Markets locales:</strong> Within days, an unfiltered 404 log fills up with <code>/wp-login.php</code>, <code>/.env</code>, <code>/xmlrpc.php</code>, plus duplicate entries for <code>/fr/products/old-sku</code> and <code>/de/products/old-sku</code>.</li>
+    </ol>
+
+    <h2>2. The Zero-Bloat Shopify 404 &rarr; Native 301 Pattern</h2>
+    <p>A clean Shopify SEO redirect workflow relies on four strict rules:</p>
+    <ul>
+      <li><strong>404-Only Liquid Gate (0 bytes on active pages):</strong> Wrap the lightweight App Embed beacon inside <code>{% if request.page_type == '404' %}</code>. Active product, collection, and checkout pages ship literally zero extra bytes.</li>
+      <li><strong>Drop scanner noise before it hits your inbox:</strong> Automatically discard WordPress/PHP vulnerability probes (<code>/wp-admin</code>, <code>/wp-login.php</code>, <code>/.env</code>, <code>/phpmyadmin</code>) so your 404 queue contains real customer links only.</li>
+      <li><strong>Normalize Shopify Markets prefixes:</strong> Strip localized path prefixes like <code>/fr</code>, <code>/de</code>, or <code>/en-ca</code> when grouping 404 hits and writing native redirects, because Shopify's native redirect table matches canonical paths across markets.</li>
+      <li><strong>Write native server-side HTTP 301s via Admin GraphQL (<code>urlRedirectCreate</code>):</strong> Once written to Shopify's own redirect engine, Googlebot sees a true edge-level <code>301 Moved Permanently</code> — and your redirects keep working permanently even if you uninstall the app.</li>
+    </ul>
+
+<pre><code>{%- comment -%} 0 bytes emitted on home, collection, product &amp; blog pages {%- endcomment -%}
+{%- if request.page_type == '404' -%}
+  &lt;script&gt;
+    navigator.sendBeacon('/apps/clearroute/beacon', JSON.stringify({
+      path: location.pathname,
+      referrer: document.referrer
+    }));
+  &lt;/script&gt;
+{%- endif -%}</code></pre>
+
+    <div class="callout">
+      <strong>Pro Tip for Catalog Migrations:</strong> Before bulk-importing a CSV of redirects, always run a loop &amp; chain dry-run validator (<code>A &rarr; B &rarr; A</code> or self-redirects <code>A &rarr; A</code>) so you never accidentally create infinite redirect loops on high-traffic URLs.
+    </div>
+
+    <div class="cta-box">
+      <h3>Watch ClearRoute: Smart 404 &amp; Native 301s (3-Minute Demo)</h3>
+      <p>
+        We built <strong>ClearRoute</strong> around these exact constraints: 0 bytes on active pages, automatic bot filtering, Shopify Markets locale normalization, fuzzy catalog matching, wildcard auto-301 promotion, and loop-safe CSV dry runs — all writing true native Shopify HTTP 301 redirects (launching next on the Shopify App Store).
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="../demos/clearroute-demo.mp4" target="_blank" rel="noopener">Watch 3-Min Live Demo &rarr;</a>
+        <a class="btn btn-sec" href="https://clearroute-web-production.up.railway.app/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 ClearGate Apps</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="../">Home</a>
+      <a href="./lock-shopify-collection-without-editing-liquid.html">Shopify Liquid-Free Locks Guide</a>
+      <a href="./export-chatgpt-claude-deepseek-to-obsidian.html">VaultMD Obsidian Guide</a>
+    </div>
+  </footer>
+</body>
+</html>
